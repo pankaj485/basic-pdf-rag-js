@@ -3,9 +3,20 @@ import { OpenAIEmbeddings } from "@langchain/openai";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { QdrantClient } from "@qdrant/js-client-rest";
 import { indexPdfFile } from "./indexing.js";
+import { config } from "dotenv";
+
+config();
 
 const qdrantClient = new QdrantClient({ host: "localhost", port: 6333 });
 const qdrantCollection = "genai_cc_test_collection_1";
+
+const embeddings = new OpenAIEmbeddings({
+  model: "text-embedding-3-small",
+});
+const vectorStore = await QdrantVectorStore.fromExistingCollection(embeddings, {
+  url: "http://localhost:6333",
+  collectionName: qdrantCollection,
+});
 
 const initializeQdrantDB = async () => {
   const { exists } = await qdrantClient.collectionExists(qdrantCollection);
@@ -56,13 +67,6 @@ const vectorizeChunks = async () => {
     return;
   }
 
-  const embeddings = new OpenAIEmbeddings({ model: "text-embedding-3-small" });
-
-  const vectorStore = await QdrantVectorStore.fromExistingCollection(
-    embeddings,
-    { url: "http://localhost:6333", collectionName: qdrantCollection },
-  );
-
   console.log("processing vector chunks");
 
   const ids = pdfChunks.map((_, index) => toPointId(source, index));
@@ -71,4 +75,10 @@ const vectorizeChunks = async () => {
   console.log("finished processing vector chunks");
 };
 
-export { qdrantCollection, initializeQdrantDB, qdrantClient, vectorizeChunks };
+export {
+  qdrantCollection,
+  initializeQdrantDB,
+  qdrantClient,
+  vectorizeChunks,
+  vectorStore,
+};
