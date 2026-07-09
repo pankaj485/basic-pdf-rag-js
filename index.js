@@ -1,3 +1,6 @@
 import { indexPdfFile } from "./indexing.js";
+import { initializeQdrantDB } from "./utils/database.js";
 
-const chunks = await indexPdfFile();
+initializeQdrantDB();
+
+const pdfChunks = await indexPdfFile();
