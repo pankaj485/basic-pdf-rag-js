@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const DEST_DIR = path.join(process.cwd(), "../", "public", "files");
+const DEST_DIR = path.join(process.cwd(), "public", "files");
 
 const fetchPdf = async (url) => {
   await fs.mkdir(DEST_DIR, { recursive: true });

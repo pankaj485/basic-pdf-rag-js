@@ -1,6 +1,7 @@
-import { indexPdfFile } from "./indexing.js";
-import { initializeQdrantDB } from "./utils/database.js";
+import { config } from "dotenv";
+import { initializeQdrantDB, vectorizeChunks } from "./utils/database.js";
 
+config();
 initializeQdrantDB();
 
-const pdfChunks = await indexPdfFile();
+vectorizeChunks();

@@ -1,4 +1,5 @@
 import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
+import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 import { fetchPdf } from "./utils/file-download.js";
 
 const indexPdfFile = async () => {
@@ -9,9 +10,15 @@ const indexPdfFile = async () => {
   const loader = new PDFLoader(pdfPath);
   const docs = await loader.load();
 
-  console.log(`Finished indexing ${pdfUrl}`);
+  const splitter = new RecursiveCharacterTextSplitter({
+    chunkSize: 1000,
+    chunkOverlap: 200,
+  });
+  const chunks = await splitter.splitDocuments(docs);
 
-  return docs;
+  console.log(`Finished indexing ${pdfUrl}. Starting embeddings`);
+
+  return chunks;
 };
 
 export { indexPdfFile };
