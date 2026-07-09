@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { OpenAIEmbeddings } from "@langchain/openai";
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { QdrantClient } from "@qdrant/js-client-rest";
-import { indexPdfFile } from "../indexing.js";
+import { indexPdfFile } from "./indexing.js";
 
 const qdrantClient = new QdrantClient({ host: "localhost", port: 6333 });
 const qdrantCollection = "genai_cc_test_collection_1";
@@ -23,7 +23,10 @@ const initializeQdrantDB = async () => {
 };
 
 const toPointId = (source, index) => {
-  const hash = crypto.createHash("sha256").update(`${source}::${index}`).digest("hex");
+  const hash = crypto
+    .createHash("sha256")
+    .update(`${source}::${index}`)
+    .digest("hex");
   return [
     hash.slice(0, 8),
     hash.slice(8, 12),

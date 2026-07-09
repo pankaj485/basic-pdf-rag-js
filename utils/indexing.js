@@ -1,6 +1,6 @@
 import { PDFLoader } from "@langchain/community/document_loaders/fs/pdf";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import { fetchPdf } from "./utils/file-download.js";
+import { fetchPdf } from "./file-download.js";
 
 const indexPdfFile = async () => {
   const pdfUrl =
