@@ -1,5 +1,5 @@
-import { vectorStore } from "./utils/database.js";
 import OpenAI from "openai";
+import { vectorStore } from "./utils/indexing.js";
 
 const queryUserInput = async (userQuery) => {
   const retriever = vectorStore.asRetriever({ k: 10 });
